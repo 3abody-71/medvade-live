@@ -109,7 +109,7 @@ export default function SiteLayout({
         className={`topbar ${scrolled ? "shadow-sm" : ""}`}
         data-testid="topbar"
       >
-        <div className="mx-auto flex h-[68px] max-w-[1450px] items-center justify-between px-4 sm:px-6 lg:px-10">
+        <div className="mx-auto flex min-h-[68px] max-w-[1450px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-10">
           <Link
             to="/"
             className="topbar-brand flex items-center gap-3"
@@ -122,7 +122,7 @@ export default function SiteLayout({
             />
           </Link>
 
-          <nav className="hidden items-center gap-5 lg:flex xl:gap-7">
+          <nav className="hidden items-center gap-4 xl:flex 2xl:gap-7">
             {NAV_ITEMS.filter(item => item.enabled).map(
               ({ href, label, icon: Icon }) => (
                 <Link
@@ -199,7 +199,7 @@ export default function SiteLayout({
               </Link>
             )}
             <button
-              className="icon-button lg:hidden"
+              className="icon-button xl:hidden"
               data-testid="button-mobile-menu"
               onClick={() => setMobileOpen(v => !v)}
               aria-label="Menu"
@@ -210,7 +210,7 @@ export default function SiteLayout({
         </div>
 
         {mobileOpen && (
-          <div className="border-t border-border bg-card lg:hidden">
+          <div className="border-t border-border bg-card xl:hidden">
             <nav className="mx-auto flex max-w-[1450px] flex-col px-4 py-3">
               {NAV_ITEMS.filter(item => item.enabled).map(
                 ({ href, label, icon: Icon }) => (

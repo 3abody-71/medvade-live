@@ -421,6 +421,10 @@ a {
   object-position: center;
 }
 
+.country-pathway-card .country-card-image-img {
+  height: 192px;
+}
+
 .country-card-image-usa {
   object-position: center;
 }
@@ -435,6 +439,20 @@ a {
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+}
+
+.country-card-footer {
+  border-top: 1px solid #f1f5f9;
+}
+
+.dark .country-card-footer {
+  border-top-color: hsl(var(--border));
+}
+
+.country-card-details:hover {
+  color: hsl(var(--primary));
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .country-card-citizenship {
@@ -1079,9 +1097,12 @@ a {
     min-height: 2.25rem;
   }
 
-  .country-card-image,
-  .country-card-image-img {
+  .country-card-image {
     height: 240px;
+  }
+
+  .country-pathway-card .country-card-image-img {
+    height: 176px;
   }
 }
 

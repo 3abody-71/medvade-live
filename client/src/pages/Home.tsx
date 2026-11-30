@@ -1,10 +1,8 @@
 import { Link } from "react-router-dom";
 import {
-  BookOpen,
   Calendar,
   Banknote,
   Compass,
-  Route,
   Users,
 } from "lucide-react";
 import countries from "../data/countries.json";
@@ -49,7 +47,7 @@ function CountryCard({
   const displayName = countryName(country.id, country.name, isArabic);
   return (
     <article
-      className="fade-up group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-shadow hover:shadow-md"
+      className="country-pathway-card fade-up group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/20 hover:shadow-lg"
       style={{ animationDelay: `${index * 45}ms` }}
       data-testid={`card-pathway-${country.id}`}
     >
@@ -98,31 +96,25 @@ function CountryCard({
           />
         </div>
       </Link>
-      <div className="mt-auto border-t border-border px-4 pb-4 pt-3">
-        <div className="flex w-full flex-col gap-2">
+      <div className="country-card-footer mt-auto border-t px-4 py-3.5">
+        <div className="flex w-full items-center justify-between gap-2">
           <Link
             to={`/countries/${country.id}`}
-            className="inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg bg-primary px-2.5 py-2 text-[11px] font-bold text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex min-h-9 shrink-0 items-center justify-center gap-1.5 rounded-full bg-primary px-3.5 py-2 text-[11px] font-bold leading-none text-primary-foreground shadow-sm transition-all hover:-translate-y-px hover:bg-primary/90 hover:shadow-md"
             data-testid={`link-main-route-${country.id}`}
           >
-            <Route size={13} />{" "}
             {uiText(
               isArabic,
-              `Start the ${displayName} journey`,
-              `ابدأ رحلة ${displayName}`
+              "Start journey",
+              "ابدأ الرحلة"
             )}
           </Link>
           <Link
             to={`/countries/${country.id}/pathway-info`}
-            className="inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-2.5 py-2 text-[11px] font-bold text-foreground transition-colors hover:bg-secondary"
+            className="country-card-details min-w-0 text-right text-[11px] font-semibold text-muted-foreground transition-colors"
             data-testid={`link-articles-${country.id}`}
           >
-            <BookOpen size={13} />{" "}
-            {uiText(
-              isArabic,
-              `More about ${country.flag} pathway`,
-              `المزيد عن مسار ${displayName}`
-            )}
+            {uiText(isArabic, "More articles →", "المزيد من المقالات ←")}
           </Link>
         </div>
       </div>
