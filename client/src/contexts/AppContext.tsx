@@ -11,6 +11,7 @@ import { supabase } from "../lib/supabase";
 
 export interface Profile {
   name: string;
+  avatarUrl: string;
   firstName: string;
   lastName: string;
   email: string;
@@ -100,6 +101,7 @@ export const WORK_STYLES = [
 
 export const DEFAULT_PROFILE: Profile = {
   name: "",
+  avatarUrl: "",
   firstName: "",
   lastName: "",
   email: "",

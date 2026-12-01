@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Check, ChevronDown, Search, X } from "lucide-react";
+import { Camera, Check, ChevronDown, Search, Trash2, X } from "lucide-react";
 import countrySuggestions from "../data/countrySuggestions.json";
 import specialties from "../data/specialties.json";
 import { isCountryNameVisible } from "../config/featureVisibility";
@@ -17,6 +17,7 @@ export default function Profile() {
   const [saved, setSaved] = useState(false);
   const [countryQuery, setCountryQuery] = useState("");
   const [countryOpen, setCountryOpen] = useState(false);
+  const [photoError, setPhotoError] = useState("");
 
   const suggestedCountries = useMemo(() => {
     const q = countryQuery.trim().toLowerCase();
@@ -58,6 +59,35 @@ export default function Profile() {
     setSaved(true);
   };
 
+  const handlePhotoChange = async (file?: File) => {
+    if (!file) return;
+    setPhotoError("");
+    if (!file.type.startsWith("image/")) {
+      setPhotoError("Choose an image file, such as JPG, PNG, or WebP.");
+      return;
+    }
+    if (file.size > 8 * 1024 * 1024) {
+      setPhotoError("Choose an image smaller than 8 MB.");
+      return;
+    }
+
+    try {
+      const image = await createImageBitmap(file);
+      const maxDimension = 512;
+      const scale = Math.min(1, maxDimension / Math.max(image.width, image.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(image.width * scale));
+      canvas.height = Math.max(1, Math.round(image.height * scale));
+      const context = canvas.getContext("2d");
+      if (!context) throw new Error("Image processing is unavailable.");
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      image.close();
+      update({ avatarUrl: canvas.toDataURL("image/jpeg", 0.82) });
+    } catch {
+      setPhotoError("That photo could not be opened. Please choose another image.");
+    }
+  };
+
   return (
     <div className="space-y-8">
       <div>
@@ -78,6 +108,55 @@ export default function Profile() {
         <p className="mt-1 text-xs text-muted-foreground">
           Keep it lightweight. This is your compass, not a CV.
         </p>
+
+        <div className="mt-5 flex flex-wrap items-center gap-4 rounded-xl border border-border bg-background/40 p-4">
+          {profile.avatarUrl ? (
+            <img
+              src={profile.avatarUrl}
+              alt="Your profile photo"
+              className="h-20 w-20 rounded-full border border-border object-cover"
+            />
+          ) : (
+            <div className="flex h-20 w-20 items-center justify-center rounded-full border border-dashed border-border bg-secondary/60 text-muted-foreground">
+              <Camera size={25} aria-hidden="true" />
+            </div>
+          )}
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-extrabold">Profile photo</p>
+            <p className="mt-1 text-xs leading-5 text-muted-foreground">
+              Add a photo so people can recognize you. JPG, PNG, or WebP; up to 8 MB.
+            </p>
+            {photoError && <p role="alert" className="mt-2 text-xs font-semibold text-destructive">{photoError}</p>}
+            <div className="mt-3 flex flex-wrap gap-2">
+              <label className="btn-primary inline-flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-xs font-bold">
+                <Camera size={14} aria-hidden="true" />
+                {profile.avatarUrl ? "Change photo" : "Upload photo"}
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,image/*"
+                  className="sr-only"
+                  aria-label="Upload a profile photo"
+                  onChange={event => {
+                    void handlePhotoChange(event.target.files?.[0]);
+                    event.currentTarget.value = "";
+                  }}
+                />
+              </label>
+              {profile.avatarUrl && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPhotoError("");
+                    update({ avatarUrl: "" });
+                  }}
+                  className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-xs font-bold text-muted-foreground hover:bg-secondary"
+                >
+                  <Trash2 size={14} aria-hidden="true" /> Remove
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
 
         <div className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           <label className="block">
