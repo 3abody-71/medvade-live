@@ -13,6 +13,7 @@ import NotFound from "./pages/NotFound";
 import Auth from "./pages/Auth";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Roadmap from "./pages/Roadmap";
+import CompanyInfo from "./pages/CompanyInfo";
 import UsmleArticle from "./pages/UsmleArticle";
 import UkPrioritisationArticle from "./pages/UkPrioritisationArticle";
 import GermanyStatesArticle from "./pages/GermanyStatesArticle";
@@ -86,6 +87,10 @@ export default function App() {
         <Route path="/community" element={<Community />} />
         <Route path="/auth" element={<Auth />} />
         <Route path="/privacy" element={<PrivacyPolicy />} />
+        <Route path="/privacy/terms" element={<Navigate to="/privacy#terms" replace />} />
+        <Route path="/about" element={<CompanyInfo />} />
+        <Route path="/how-it-works" element={<CompanyInfo />} />
+        <Route path="/faq" element={<CompanyInfo />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </SiteLayout>

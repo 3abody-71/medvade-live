@@ -3,7 +3,6 @@ import { Link, useLocation } from "react-router-dom";
 import {
   User,
   Mail,
-  Phone,
   Menu,
   X,
   Moon,
@@ -276,110 +275,68 @@ export default function SiteLayout({
       </main>
 
       <footer className="footer-navy border-t border-border">
-        <div className="mx-auto flex max-w-[1450px] flex-col gap-6 px-4 py-8 sm:px-6 lg:px-10">
+        <div className="mx-auto flex max-w-[1450px] flex-col px-4 py-10 sm:px-6 lg:px-10 lg:py-12">
           <div className="footer-grid">
             <div className="footer-brand">
-              <div className="flex items-center gap-3">
+              <Link to="/" aria-label="medvade home" className="inline-flex">
                 <img
                   src={assetPath("/assets/media/medvade-logo-v2.png")}
                   alt="medvade"
-                  className="notranslate h-9 w-auto max-w-[170px] object-contain"
+                  className="notranslate h-10 w-auto max-w-[170px] object-contain"
                 />
-              </div>
-              <p className="mt-4 max-w-xs text-xs leading-5 text-muted-foreground">
+              </Link>
+              <p className="mt-4 max-w-xs text-sm leading-6 text-muted-foreground">
                 {text(
                   "Clearer country pathways for medical graduates, from first comparison to the next practical step.",
                   "مسارات أوضح للأطباء والخريجين الطبيين، من المقارنة الأولى إلى الخطوة العملية التالية."
                 )}
               </p>
+              <div className="footer-socials" aria-label={text("Social media links to be added", "روابط التواصل الاجتماعي ستضاف لاحقًا")}>
+                <span className="footer-social-item" title="LinkedIn link to be added"><span className="footer-social-mark">in</span>LinkedIn</span>
+                <span className="footer-social-item" title="Instagram link to be added"><span className="footer-social-mark">◎</span>Instagram</span>
+                <span className="footer-social-item" title="Facebook link to be added"><span className="footer-social-mark">f</span>Facebook</span>
+                <span className="footer-social-item" title="X link to be added"><span className="footer-social-mark">X</span>X</span>
+              </div>
             </div>
 
             <div className="footer-column">
-              <h2 className="footer-heading">
-                <Info size={15} /> {text("About", "عن الموقع")}
-              </h2>
-              <Link to="/" className="footer-link">
-                {isArabic ? (
-                  <>
-                    ما هو <span className="notranslate">medvade</span>؟
-                  </>
-                ) : (
-                  <>
-                    What is <span className="notranslate">medvade</span>?
-                  </>
-                )}
-              </Link>
-              <Link to="/roadmap" className="footer-link">
-                {text("Career Roadmap", "خريطة المسار المهني")}
-              </Link>
+              <h2 className="footer-heading"><Compass size={15} /> {text("Explore", "استكشف")}</h2>
+              <Link to="/" className="footer-link">{text("Countries", "الدول")}</Link>
+              {FEATURE_VISIBILITY.specialties && <Link to="/explore" className="footer-link">{text("Specialties", "التخصصات")}</Link>}
+              <Link to="/roadmap" className="footer-link">{text("Career Roadmaps", "مسارات مهنية")}</Link>
+              <Link to="/community" className="footer-link">{text("Join the community", "انضم إلى المجتمع")}</Link>
             </div>
 
             <div className="footer-column">
-              <h2 className="footer-heading">
-                {text("Contact", "تواصل معنا")}
-              </h2>
-              <a
-                href="mailto:abodysaif2005@gmail.com"
-                className="footer-link break-all"
-              >
-                {text("Email us", "راسلنا")}
-              </a>
-              <a href="tel:+201203298818" className="footer-link">
-                +201203298818
-              </a>
-              <Link to="/community" className="footer-link">
-                {text("Join the community", "انضم إلى المجتمع")}
-              </Link>
+              <h2 className="footer-heading"><Info size={15} /> {text("Company", "عن المنصة")}</h2>
+              <Link to="/about" className="footer-link">{text("About us", "من نحن")}</Link>
+              <Link to="/how-it-works" className="footer-link">{text("How it works", "كيف تعمل المنصة")}</Link>
+              <Link to="/faq" className="footer-link">{text("FAQ", "الأسئلة الشائعة")}</Link>
             </div>
 
             <div className="footer-column">
-              <h2 className="footer-heading">
-                <ShieldCheck size={15} /> {text("Legal", "قانوني")}
-              </h2>
-              <Link to="/privacy" className="footer-link">
-                {text("Privacy policy", "سياسة الخصوصية")}
-              </Link>
-              <Link to="/privacy#disclaimer" className="footer-link">
-                {text("Educational disclaimer", "إخلاء المسؤولية التعليمية")}
-              </Link>
+              <h2 className="footer-heading"><Mail size={15} /> {text("Contact", "تواصل معنا")}</h2>
+              <a href="mailto:abodysaif2005@gmail.com" className="footer-link break-all">{text("Email us", "راسلنا عبر البريد")}</a>
+              <a href="tel:+201203298818" className="footer-link">{text("Call us", "اتصل بنا")}</a>
             </div>
 
             <div className="footer-column">
-              <h2 className="footer-heading">
-                <Users size={15} /> {text("Connect", "تواصل")}
-              </h2>
-              <Link to="/community" className="footer-link">
-                {text("Community", "المجتمع")}
-              </Link>
+              <h2 className="footer-heading"><ShieldCheck size={15} /> {text("Legal", "قانوني")}</h2>
+              <Link to="/privacy" className="footer-link">{text("Privacy policy", "سياسة الخصوصية")}</Link>
+              <Link to="/privacy#terms" className="footer-link">{text("Terms of service", "شروط الاستخدام")}</Link>
+              <Link to="/privacy#disclaimer" className="footer-link">{text("Educational disclaimer", "إخلاء المسؤولية التعليمية")}</Link>
             </div>
           </div>
 
-          <div className="border-t border-border pt-5">
-            <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-              <p className="text-[11px] leading-5 text-muted-foreground">
-                {text(
-                  "For education only. Verify every detail with the official licensing body.",
-                  "لأغراض تعليمية فقط. تحقق من كل التفاصيل مع جهة الترخيص الرسمية."
-                )}
-              </p>
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-                <a
-                  href="mailto:abodysaif2005@gmail.com"
-                  className="inline-flex items-center gap-2 text-xs font-bold text-primary hover:underline"
-                  data-testid="link-footer-contact"
-                >
-                  <Mail size={14} />
-                  abodysaif2005@gmail.com
-                </a>
-                <a
-                  href="tel:+201203298818"
-                  className="inline-flex items-center gap-2 text-xs font-bold text-primary hover:underline"
-                  data-testid="link-footer-phone"
-                >
-                  <Phone size={14} />
-                  +201203298818
-                </a>
-              </div>
+          <div className="footer-bottom mt-10 border-t border-border pt-5">
+            <p className="footer-disclaimer">{text("For educational purposes only. Always verify licensing requirements with official authorities.", "لأغراض تعليمية فقط. تحقق دائمًا من متطلبات الترخيص لدى الجهات الرسمية.")}</p>
+            <div className="footer-bottom-row">
+              <span>© 2026 MedVade. {text("All rights reserved.", "جميع الحقوق محفوظة.")}</span>
+              <nav aria-label={text("Legal links", "روابط قانونية")} className="footer-legal-links">
+                <Link to="/privacy">{text("Privacy", "الخصوصية")}</Link>
+                <Link to="/privacy#terms">{text("Terms", "الشروط")}</Link>
+                <Link to="/privacy#disclaimer">{text("Disclaimer", "إخلاء المسؤولية")}</Link>
+              </nav>
             </div>
           </div>
         </div>
